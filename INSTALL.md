@@ -1,24 +1,21 @@
-# Install Prism Inspector v0.2.0
+# Install Prism v0.3.0
 
-Local-first, experimental read-only API observatory for TypingMind. Official Anthropic Messages foreground requests only.
-
-1. Remove the old Prism extension in TypingMind Settings → Extensions.
-2. Add the following pinned script URL:
+1. Remove the previous Prism extension in TypingMind Settings → Extensions.
+2. Install this pinned script URL:
 
 ```text
-https://cdn.jsdelivr.net/gh/xxxuyueee/prism@402eeedd16f78753ef3232fd9cd233f5cb0217cd/prism-v0.2.0.js
+https://cdn.jsdelivr.net/gh/xxxuyueee/prism@42e6c9cb9c8c8a36a614f99dca911a86c62feb93/prism-v0.3.0.js
 ```
 
-3. Install, restart the app, and send a normal Claude message. Open the Prism button near the upper-right side of the screen.
-4. Tap a captured request. Overview shows usage and timing, Request shows system/message/tool metadata and parameters, and Compare compares observed sizes and parameters. Tokens aggregates completed in-memory records.
-5. For temporary request body inspection, enable “临时正文 · 5 min”, send a new request, open its Request tab. Selected sections are bounded, automatically scrubbed previews. They still may include private information. At most the last three preview records are kept for the five-minute window, in RAM only; turning the feature off, pausing, clearing or uninstalling deletes previews. Diagnostic copy never includes the previews.
+3. Restart TypingMind completely and send a normal Claude message. Open Prism near the upper-right, then Cost.
 
-No extra model calls, no API credential/header capture, no persistent data, no tool execution. Directly observed token usage differs from character sizes; precise per-tool attribution needs a future counting experiment. The probe does not capture provider-internal prompts. Bedrock, background mode, and other transports are not supported in this version.
+Cost is independent of TypingMind's own fee counter and conversations. It groups captured requests by their UTC start date, resets the displayed today total at 00:00 UTC, and retains previous dates. IndexedDB stores only daily/model/pricing-version aggregate numeric usage and estimated USD amounts. No server, chat modifications, key/header capture, or additional API calls. Data is device/browser-origin local; clearing site data can erase the ledger. Storage failures are marked. Inspector clearing doesn't reset the cost ledger. Prices are a standard Anthropic direct API snapshot (2026-12-24); unknown rates, incomplete responses and special billing are excluded; missing cache TTL splits yield a range. No tax, third-party charges or account-level billing reconciliation. AWS Bedrock and background requests are not covered.
 
-v0.1.2 foreground capture was confirmed in the iPhone PWA by the user. v0.2.0 retained that transport and passed 19 local automated tests, but the new UI needs device verification. Incomplete rows are explicitly marked. The statistics cover only retained complete requests, not the provider account bill.
+Inspector and Tokens remain available; optional five-minute RAM-only request previews can still contain sensitive text and are never included in diagnostic copy.
 
-If needed, uninstall via Settings and restart. Safe Mode: https://www.typingmind.com/?safe_mode=1.
+25 synthetic Node tests pass. Actual Safari/PWA IndexedDB and UI still need device verification; the local Chromium executable was unavailable. v0.1.2 foreground capture was confirmed on iPhone PWA by the user.
 
-Previous capture-only version remains available at:
+Previous Inspector version:
+https://cdn.jsdelivr.net/gh/xxxuyueee/prism@402eeedd16f78753ef3232fd9cd233f5cb0217cd/prism-v0.2.0.js
 
-https://cdn.jsdelivr.net/gh/xxxuyueee/prism@a9cd7b07eb5c84881e18393cea11b0c07d022f58/prism-probe-v0.1.2.js
+If needed, uninstall and restart. Safe Mode: https://www.typingmind.com/?safe_mode=1.
